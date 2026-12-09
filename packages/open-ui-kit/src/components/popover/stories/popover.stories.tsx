@@ -5,7 +5,7 @@
  */
 
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
-import React, { useState } from "react";
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Box, Typography } from "@/components";
 import { Button } from "@/components/button";

@@ -33,10 +33,7 @@ export type ExtendedDataPoint = {
  * | `blueDark`   | `Gradient/Data-Viz-Blue-Dark`   | `gradientDataVizBlueDark`    |
  */
 export type SpiderChartGradient =
-  | "pinkPurple"
-  | "cyanBlue"
-  | "orangeGold"
-  | "blueDark";
+  "pinkPurple" | "cyanBlue" | "orangeGold" | "blueDark";
 
 export type RadarType = {
   /** Legend and tooltip name for the radar series. */

@@ -19,7 +19,7 @@ Clone, authenticate with npm, and install project dependencies.
 
 You will need to install the following on your local machine if they are not already installed:
 
-- [Node.js](https://nodejs.org/en/download/ "Node Downloads") 22.22.2 or later in the 22.x line. Development, CI, and releases use the version selected by `.nvmrc`.
+- [Node.js](https://nodejs.org/en/download/ "Node Downloads") 26 LTS. Development, CI, and releases use the version selected by `.nvmrc`.
 
 ### 2. Clone repository
 
@@ -32,7 +32,9 @@ cd open-ui-kit # Move into the cloned repository
 
 ```sh
 nvm install
-yarn install
+npm install --global corepack@0.37.0
+corepack enable yarn
+yarn install --immutable
 ```
 
 ## 📁 Project Structure

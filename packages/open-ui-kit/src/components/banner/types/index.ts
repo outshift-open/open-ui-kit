@@ -8,11 +8,7 @@ import type { ReactNode } from "react";
 import type { AlertProps } from "@mui/material";
 
 export type StatusBanner =
-  | "negative"
-  | "warning"
-  | "success"
-  | "info"
-  | "excellent";
+  "negative" | "warning" | "success" | "info" | "excellent";
 
 export interface BannerProps extends Omit<
   AlertProps,

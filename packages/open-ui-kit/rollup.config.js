@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import pkg from "./package.json" assert { type: "json" };
+import pkg from "./package.json" with { type: "json" };
 import typescript from "@rollup/plugin-typescript";
 import postcss from "rollup-plugin-postcss";
 import replace from "@rollup/plugin-replace";

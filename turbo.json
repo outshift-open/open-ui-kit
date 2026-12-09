@@ -1,6 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["yarn.lock", ".yarnrc.yml"],
+  "globalDependencies": ["yarn.lock", ".yarnrc.yml", ".nvmrc"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

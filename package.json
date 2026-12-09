@@ -57,20 +57,18 @@
     "semantic-release": "semantic-release"
   },
   "devDependencies": {
-    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/exec": "^7.1.0",
-    "@semantic-release/git": "^10.0.1",
-    "@semantic-release/npm": "^13.1.5",
+    "@semantic-release/git": "^11.0.1",
+    "@semantic-release/npm": "^13.2.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.0.8",
-    "prettier": "^3.8.4",
-    "semantic-release": "^25.0.5",
-    "turbo": "^2.9.18"
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "semantic-release": "^25.0.9",
+    "turbo": "^2.11.14"
   },
   "resolutions": {
-    "@babel/plugin-transform-modules-systemjs": "7.29.7",
-    "@babel/runtime": "7.29.7",
-    "@mui/icons-material": "7.3.4",
+    "@mui/icons-material": "7.3.11",
     "@npmcli/package-json@npm:^7.0.0": "7.0.5",
     "ajv@npm:^6.12.4": "6.15.0",
     "axios": "1.22.0",
@@ -111,9 +109,9 @@
     "prismjs": "1.30.0",
     "puppeteer-core@npm:^24.30.0": "25.19.0",
     "refractor@npm:^3.6.0>prismjs": "1.30.0",
-    "rollup@npm:^4.20.0": "4.61.1",
-    "rollup@npm:^4.34.9": "4.61.1",
-    "semver": "7.7.4",
+    "rollup@npm:^4.20.0": "4.70.1",
+    "rollup@npm:^4.34.9": "4.70.1",
+    "semver": "7.8.6",
     "svgo@npm:^2.7.0": "2.8.4",
     "svgo@npm:^3.0.2": "3.3.5",
     "tar": "8.1.5",
@@ -129,6 +127,6 @@
   ],
   "packageManager": "yarn@4.15.0",
   "engines": {
-    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+    "node": "^26.15.0"
   }
 }
