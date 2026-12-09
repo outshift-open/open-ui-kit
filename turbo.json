@@ -44,7 +44,7 @@
         ".storybook/**",
         "pages/**",
         "data/**",
-        ".eslintrc.*",
+        "eslint.config.*",
         "tsconfig*.json",
         "package.json"
       ],
