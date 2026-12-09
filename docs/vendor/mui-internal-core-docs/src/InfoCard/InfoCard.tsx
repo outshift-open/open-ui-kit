@@ -87,7 +87,7 @@ export function InfoCard(props: InfoCardProps) {
       })}
       {...other}
     >
-      {svg && svg}
+      {svg}
       {icon && <GlowingIconContainer icon={icon} />}
       <Typography
         component="h3"

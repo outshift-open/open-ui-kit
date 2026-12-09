@@ -97,7 +97,7 @@ export const FiltersBarActions = ({
           }
         />
       </Stack>
-      {rightSideComponent && rightSideComponent}
+      {rightSideComponent}
     </Stack>
   );
 };

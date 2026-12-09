@@ -226,7 +226,7 @@ async function main(argv) {
 
   tsxFiles.forEach((filePath) => {
     fs.watchFile(filePath, { interval: 500 }, async () => {
-      if ((await transpileFile(filePath, project, true)) === 0) {
+      if ((await transpileFile(filePath, project)) === 0) {
         console.log("Success - %s", filePath);
       }
     });

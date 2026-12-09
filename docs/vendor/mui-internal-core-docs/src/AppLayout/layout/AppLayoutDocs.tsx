@@ -1,5 +1,4 @@
 import * as React from "react";
-import { useRouter } from "next/router";
 import { styled } from "@mui/material/styles";
 import GlobalStyles from "@mui/material/GlobalStyles";
 import {
@@ -172,7 +171,6 @@ export interface AppLayoutDocsProps {
 }
 
 export function AppLayoutDocs(props: AppLayoutDocsProps) {
-  const router = useRouter();
   const {
     BannerComponent,
     cardOptions,

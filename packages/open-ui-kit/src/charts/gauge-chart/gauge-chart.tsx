@@ -299,9 +299,7 @@ export const GaugeChart = ({
             {Math.round(valueItem.value)}
             <span style={gaugeGradientSuffix(width)}>%</span>
           </Typography>
-          <Box sx={boxStyle}>
-            {customLabelComponent && customLabelComponent}
-          </Box>
+          <Box sx={boxStyle}>{customLabelComponent}</Box>
         </div>
       </StyledResponsiveContainer>
     );
@@ -341,7 +339,7 @@ export const GaugeChart = ({
         >
           {Math.round(valueItem.value)}
         </Typography>
-        <Box sx={boxStyle}>{customLabelComponent && customLabelComponent}</Box>
+        <Box sx={boxStyle}>{customLabelComponent}</Box>
       </div>
     </StyledResponsiveContainer>
   );

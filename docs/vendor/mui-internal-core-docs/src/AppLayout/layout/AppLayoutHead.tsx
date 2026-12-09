@@ -1,7 +1,7 @@
 import * as React from "react";
 import NextHead from "next/head";
 import { useRouter } from "next/router";
-import { useUserLanguage, useTranslate } from "../../i18n";
+import { useTranslate } from "../../i18n";
 import { pathnameToLanguage } from "../../helpers";
 import { useDocsConfig } from "../../DocsProvider";
 
@@ -26,7 +26,6 @@ export function AppLayoutHead(props: AppLayoutHeadProps) {
     title = t("headTitle"),
     type = "website",
   } = props;
-  const userLanguage = useUserLanguage();
   const router = useRouter();
   const { canonicalAs } = pathnameToLanguage(router.asPath);
   const { LANGUAGES_SSR, hostUrl } = useDocsConfig();
