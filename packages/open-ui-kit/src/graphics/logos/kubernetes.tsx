@@ -30,7 +30,6 @@ export function KubernetesLogoGraphicColor(props: GraphicProps) {
       <g id="Name=K8_Colored">
         <g id="K8">
           <ellipse
-            id="Ellipse 57"
             cx="12"
             cy="12.1355"
             rx="7.66845"

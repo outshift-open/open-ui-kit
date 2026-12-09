@@ -244,9 +244,7 @@ export function ExpandableApiItem(props: ExpandableApiItemProps) {
           </IconButton>
         )}
       </div>
-      {isExtended && (
-        <div className={`MuiApi-item-content`}>{isExtended && children}</div>
-      )}
+      {isExtended && <div className={`MuiApi-item-content`}>{children}</div>}
       <Divider />
     </Root>
   );

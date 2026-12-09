@@ -77,7 +77,7 @@ export const ChartWidget = ({
             customTooltip={customTooltip}
             {...rest}
           />
-          {chartCustomComponent && chartCustomComponent}
+          {chartCustomComponent}
         </Stack>
       }
       label={label}

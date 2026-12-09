@@ -70,7 +70,7 @@ const TopToolbar = <TData extends MRT_RowData>({
             <Typography {...titleLabelProps}>{title.label}</Typography>
           </Box>
         )}
-        {titleExtension && titleExtension}
+        {titleExtension}
       </Box>
       {enableActions && (
         <Box sx={topToolbarActionsBoxStyle}>

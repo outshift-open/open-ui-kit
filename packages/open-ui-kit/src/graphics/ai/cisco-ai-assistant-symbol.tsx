@@ -14,11 +14,10 @@ export function CiscoAiAssistantSymbolDefault(props: GraphicProps) {
   return (
     <Graphic {...props} viewBox="0 0 32 32">
       <>
-        <g id="Cisco AI Assistant Symbol">
+        <g>
           <g id="State=Default">
-            <g id="Group 1000006255">
+            <g>
               <path
-                id="Bottom Lens"
                 d="M23.5 18C27.6421 18 31 14.6421 31 10.5C31 6.35786 27.6421 3 23.5 3C19.3579 3 16 6.35787 16 10.5C16 14.6421 19.3579 18 23.5 18Z"
                 fill={`url(#${gradientId(0)})`}
               />
@@ -29,7 +28,7 @@ export function CiscoAiAssistantSymbolDefault(props: GraphicProps) {
                 d="M16 8.42292C11.8118 8.42292 8.41667 11.8171 8.41667 16.0041C8.41667 20.191 11.8118 23.5852 16 23.5852C20.1882 23.5852 23.5833 20.191 23.5833 16.0041C23.5833 11.8171 20.1882 8.42292 16 8.42292ZM3 16.0041C3 8.82644 8.8203 3.00781 16 3.00781C23.1797 3.00781 29 8.82644 29 16.0041C29 23.1817 23.1797 29.0003 16 29.0003C8.8203 29.0003 3 23.1817 3 16.0041Z"
                 fill={`url(#${gradientId(1)})`}
               />
-              <g id="Inner Lens">
+              <g>
                 <path
                   id="Intersect"
                   fillRule="evenodd"
@@ -39,7 +38,6 @@ export function CiscoAiAssistantSymbolDefault(props: GraphicProps) {
                 />
               </g>
               <path
-                id="Top Lens"
                 d="M23.4961 18C27.6382 18 30.9961 14.6421 30.9961 10.5C30.9961 6.35786 27.6382 3 23.4961 3C19.354 3 15.9961 6.35787 15.9961 10.5C15.9961 14.6421 19.354 18 23.4961 18Z"
                 fill={`url(#${gradientId(3)})`}
               />
@@ -106,23 +104,16 @@ export function CiscoAiAssistantSymbolResponding(props: GraphicProps) {
   return (
     <Graphic {...props} viewBox="0 0 32 32">
       <>
-        <g id="Cisco AI Assistant Symbol">
+        <g>
           <g id="State=Responding">
             <circle
-              id="Right Ellipse"
               cx="21.5"
               cy="15.5"
               r="7.5"
               transform="rotate(-180 21.5 15.5)"
               fill={`url(#${gradientId(0)})`}
             />
-            <circle
-              id="Left Ellipse"
-              cx="7"
-              cy="16"
-              r="4"
-              fill={`url(#${gradientId(1)})`}
-            />
+            <circle cx="7" cy="16" r="4" fill={`url(#${gradientId(1)})`} />
           </g>
         </g>
         <defs>
@@ -163,13 +154,12 @@ export function CiscoAiAssistantSymbolProcessingLoop(props: GraphicProps) {
   return (
     <Graphic {...props} viewBox="0 0 32 32">
       <>
-        <g id="Cisco AI Assistant Symbol">
+        <g>
           <g id="State=Processing-loop">
             <g id="Mark">
-              <g id="Group 427320231">
-                <g id="Group 427319971">
+              <g>
+                <g>
                   <path
-                    id="Vector (Stroke)"
                     fillRule="evenodd"
                     clipRule="evenodd"
                     d="M16 8.41511C11.8118 8.41511 8.41667 11.8093 8.41667 15.9963C8.41667 20.1832 11.8118 23.5774 16 23.5774C20.1882 23.5774 23.5833 20.1832 23.5833 15.9963C23.5833 11.8093 20.1882 8.41511 16 8.41511ZM3 15.9963C3 8.81862 8.8203 3 16 3C23.1797 3 29 8.81862 29 15.9963C29 23.1739 23.1797 28.9925 16 28.9925C8.8203 28.9925 3 23.1739 3 15.9963Z"
@@ -179,7 +169,6 @@ export function CiscoAiAssistantSymbolProcessingLoop(props: GraphicProps) {
               </g>
             </g>
             <path
-              id="Ellipse 1"
               d="M16 5.74219C10.3348 5.74219 5.74231 10.3347 5.74231 15.9998C5.74231 21.665 10.3348 26.2575 16 26.2575C19.728 26.2575 22.9916 24.2687 24.7875 21.2941"
               stroke={`url(#${gradientId(1)})`}
               strokeWidth="8.19239"
@@ -225,7 +214,7 @@ export function CiscoAiAssistantSymbolProcessingStart(props: GraphicProps) {
   return (
     <Graphic {...props} viewBox="0 0 32 32">
       <>
-        <g id="Cisco AI Assistant Symbol">
+        <g>
           <g id="State=Processing-start">
             <path
               id="Vector"
@@ -233,7 +222,6 @@ export function CiscoAiAssistantSymbolProcessingStart(props: GraphicProps) {
               fill={`url(#${gradientId(0)})`}
             />
             <path
-              id="Vector (Stroke)"
               fillRule="evenodd"
               clipRule="evenodd"
               d="M16 8.41902C11.8118 8.41902 8.41667 11.8132 8.41667 16.0002C8.41667 20.1871 11.8118 23.5813 16 23.5813C20.1882 23.5813 23.5833 20.1871 23.5833 16.0002C23.5833 11.8132 20.1882 8.41902 16 8.41902ZM3 16.0002C3 8.82253 8.8203 3.00391 16 3.00391C23.1797 3.00391 29 8.82253 29 16.0002C29 23.1778 23.1797 28.9964 16 28.9964C8.8203 28.9964 3 23.1778 3 16.0002Z"
@@ -314,7 +302,7 @@ export function CiscoAiAssistantSymbolProcessingEnd(props: GraphicProps) {
   return (
     <Graphic {...props} viewBox="0 0 32 32">
       <>
-        <g id="Cisco AI Assistant Symbol">
+        <g>
           <g id="State=Processing-end">
             <path
               id="Vector"
@@ -322,7 +310,6 @@ export function CiscoAiAssistantSymbolProcessingEnd(props: GraphicProps) {
               fill={`url(#${gradientId(0)})`}
             />
             <path
-              id="Vector (Stroke)"
               fillRule="evenodd"
               clipRule="evenodd"
               d="M16 8.41877C11.8118 8.41877 8.41667 11.813 8.41667 15.9999C8.41667 20.1869 11.8118 23.5811 16 23.5811C20.1882 23.5811 23.5833 20.1869 23.5833 15.9999C23.5833 11.813 20.1882 8.41877 16 8.41877ZM3 15.9999C3 8.82229 8.8203 3.00366 16 3.00366C23.1797 3.00366 29 8.82229 29 15.9999C29 23.1776 23.1797 28.9962 16 28.9962C8.8203 28.9962 3 23.1776 3 15.9999Z"

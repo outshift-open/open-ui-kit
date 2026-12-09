@@ -45,7 +45,7 @@ export const WidgetBodyStateful = ({
           <Stack sx={styles(theme).stack} spacing={1}>
             {bodyElement}
           </Stack>
-          {legendCustomComponent && legendCustomComponent}
+          {legendCustomComponent}
         </Stack>
       )}
     </>

@@ -24,7 +24,7 @@ export function GitlabLogoGraphicColor(props: GraphicProps) {
   return (
     <Graphic {...props} viewBox="0 0 24 24">
       <g id="Name=GitLab_color">
-        <g id="Group 4087">
+        <g>
           <path
             id="Vector"
             d="M12 21.25L15.6826 9.86914H8.31738L12 21.25H12Z"

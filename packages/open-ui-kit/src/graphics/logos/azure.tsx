@@ -9,8 +9,8 @@ import { Graphic, type GraphicProps } from "../graphic";
 export function AzureLogoGraphic(props: GraphicProps) {
   return (
     <Graphic {...props} viewBox="0 0 24 24">
-      <g id="Name=Microsoft Azure">
-        <g id="Frame 4434">
+      <g>
+        <g>
           <path
             id="Union"
             fillRule="evenodd"
@@ -27,8 +27,8 @@ export function AzureLogoGraphic(props: GraphicProps) {
 export function AzureLogoGraphicColor(props: GraphicProps) {
   return (
     <Graphic {...props} viewBox="0 0 24 24">
-      <g id="Name=Microsoft Azure_Colored">
-        <g id="Frame 4435">
+      <g>
+        <g>
           <path
             id="Union"
             fillRule="evenodd"

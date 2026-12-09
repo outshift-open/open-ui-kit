@@ -51,7 +51,7 @@ export const DateRangePicker = ({
   };
 
   const handleDayClick = (day: string) => {
-    if (!startDate || (startDate && endDate)) {
+    if (!startDate || endDate) {
       setStartDate(day);
       setEndDate("");
     } else if (new Date(day) < new Date(startDate)) {
