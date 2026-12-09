@@ -1,0 +1,53 @@
+diff --git a/lib/commands/stage/download.js b/lib/commands/stage/download.js
+index e5b7711aee54d3dde47dbcf443f8ecb2c9818c66..7bfad9db3ea0985539b367b261b24e7abdecaf48 100644
+--- a/lib/commands/stage/download.js
++++ b/lib/commands/stage/download.js
+@@ -45,21 +45,11 @@ class StageDownload extends BaseCommand {
+ 
+   async #readManifestFromTarball (tarballData) {
+     let manifestJson
+-    const stream = tar.t({
+-      onentry (entry) {
+-        if (entry.path === 'package/package.json') {
+-          const chunks = []
+-          entry.on('data', c => chunks.push(c))
+-          entry.on('end', () => {
+-            manifestJson = JSON.parse(Buffer.concat(chunks).toString())
+-          })
+-        } else {
+-          entry.resume()
+-        }
+-      },
+-    })
+-    // node-tar uses Minipass which processes synchronously on .end()
+-    stream.end(tarballData)
++    for await (const entry of tar.entries(tarballData)) {
++      if (entry.path === 'package/package.json') {
++        manifestJson = JSON.parse(Buffer.from(await entry.bytes()).toString())
++      }
++    }
+     if (!manifestJson) {
+       throw new Error('Could not read package.json from tarball')
+     }
+diff --git a/lib/utils/tar.js b/lib/utils/tar.js
+index 6b6870678c0973d798033d4907dbcf3614c45ce3..8780418698c364de294d92423f2a88e223718f03 100644
+--- a/lib/utils/tar.js
++++ b/lib/utils/tar.js
+@@ -54,7 +54,8 @@ const getContents = async (manifest, tarball) => {
+   let totalEntrySize = 0
+ 
+   // reads contents of tarball
+-  const stream = tar.t({
++  await tar.list({
++    input: tarball,
+     onentry (entry) {
+       totalEntries++
+       totalEntrySize += entry.size
+@@ -70,7 +71,6 @@ const getContents = async (manifest, tarball) => {
+       })
+     },
+   })
+-  stream.end(tarball)
+ 
+   const integrity = ssri.fromData(tarball, {
+     algorithms: ['sha1', 'sha512'],

@@ -24,7 +24,7 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
 
@@ -38,7 +38,7 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
       - run: yarn lint
@@ -53,7 +53,7 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
       - run: yarn typecheck
@@ -69,10 +69,11 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
       - run: yarn core:test
+      - run: yarn workspace @open-ui-kit/scripts test
 
   prettier:
     name: Prettier
@@ -84,7 +85,7 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
       - run: yarn prettier
@@ -99,7 +100,7 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
       - run: yarn lib:build
@@ -114,7 +115,7 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
       - run: yarn docs:build
@@ -129,7 +130,7 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
       - run: yarn storybook:build
@@ -144,7 +145,7 @@ jobs:
         run: corepack enable
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
       - name: Audit dependencies for high severity vulnerabilities

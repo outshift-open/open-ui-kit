@@ -19,7 +19,7 @@ Clone, authenticate with npm, and install project dependencies.
 
 You will need to install the following on your local machine if they are not already installed:
 
-- [Node](https://nodejs.org/en/download/ "Node Downloads")
+- [Node.js](https://nodejs.org/en/download/ "Node Downloads") 22.22.2 or later in the 22.x line. Development, CI, and releases use the version selected by `.nvmrc`.
 
 ### 2. Clone repository
 
@@ -143,6 +143,8 @@ yarn build
 ```
 
 This will compile TypeScript, generate type definitions, and create the distributable packages.
+
+The release workflow uses the npm CLI installed by Yarn. The patches in `.yarn/patches` adapt npm, pacote and libnpmdiff to the Web Streams API in `tar` 8. When upgrading these packages, run the release packaging tests against the versions in the lockfile.
 
 ### Local Package Testing
 
