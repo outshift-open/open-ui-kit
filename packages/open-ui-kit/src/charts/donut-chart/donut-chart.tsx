@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { chartTooltipContent } from "../common/tooltip-content";
 import { useTheme } from "@mui/material";
 import {
   Cell,
@@ -11,7 +12,7 @@ import {
   PieChart,
   ResponsiveContainer,
   Tooltip,
-  TooltipProps,
+  type TooltipContentProps,
 } from "recharts";
 import { Stack, Typography } from "@mui/material";
 import { donutLabel, styles } from "./styles";
@@ -34,10 +35,10 @@ const getTotalValues = (data: ChartDataItem[]) => {
   return total > 999999 ? formatBigNum(total) : total;
 };
 
-const DefaultTooltip = ({ active, payload }: TooltipProps<number, string>) => {
+const DefaultTooltip = ({ active, payload }: TooltipContentProps) => {
   const theme = useTheme();
 
-  if (!active || !payload) {
+  if (!active || !payload?.length) {
     return null;
   }
 
@@ -64,7 +65,10 @@ export const DonutChart = ({
     <ResponsiveContainer width="100%" height="100%">
       <PieChart width={132} height={132}>
         <Pie
-          onClick={handleClick}
+          onClick={
+            handleClick &&
+            ((_sector, index) => handleClick((data as ChartDataItem[])[index]))
+          }
           strokeWidth={0}
           data={data}
           innerRadius={57}
@@ -96,7 +100,7 @@ export const DonutChart = ({
         {showTooltip && (
           <Tooltip
             allowEscapeViewBox={{ x: true, y: true }}
-            content={customTooltip ?? DefaultTooltip}
+            content={chartTooltipContent(customTooltip) ?? DefaultTooltip}
           />
         )}
       </PieChart>

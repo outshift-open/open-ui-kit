@@ -4,9 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useRef } from "react";
+import { chartTooltipContent } from "../../common/tooltip-content";
+
 import {
-  Customized,
+  PolarAngleAxis,
+  useChartWidth,
+  useChartHeight,
   PolarRadiusAxis,
   Radar,
   RadarChart,
@@ -47,6 +50,57 @@ const calculateDomain = (data: ExtendedDataPoint[]) => [
 const getDefaultRadarBackground = (theme: Theme): string =>
   `conic-gradient(${theme.palette.vars.accentJDefault} 0deg, ${theme.palette.vars.accentGDefault} 180deg, ${theme.palette.vars.accentADefault} 360deg)`;
 
+function RadarLayers({
+  data,
+  outerRadius,
+  tickBand,
+  scale,
+  labelOffsets,
+}: {
+  data: ExtendedDataPoint[];
+  outerRadius: number;
+  tickBand: number;
+  scale: number;
+  labelOffsets: SpiderChartProps["labelOffsets"];
+}) {
+  const width = useChartWidth();
+  const height = useChartHeight();
+  if (!width || !height || !data.length) return null;
+  const center = { cx: "50%", cy: "50%", width, height };
+  const step = 360 / data.length;
+  const angles = data.map((_, index) => index * step + (90 % step));
+  return (
+    <>
+      <CustomLabels
+        {...center}
+        outerRadius={outerRadius}
+        band={tickBand}
+        labelOffsets={labelOffsets ?? []}
+        data={data}
+        tooltipTicks={data.map(({ subject }, index) => ({
+          value: subject,
+          coordinate: 90 - index * step,
+        }))}
+      />
+      <CustomPolarGrid
+        {...center}
+        polarAngles={angles}
+        polarRadius={[0.25, 0.5, 0.75, 1].map(
+          (fraction) => outerRadius * fraction,
+        )}
+        scale={scale}
+      />
+      <CustomLines
+        {...center}
+        polarAngles={angles}
+        innerRadius={0}
+        outerRadius={outerRadius}
+        scale={scale}
+      />
+    </>
+  );
+}
+
 /**
  *  Spider charts, also known as radar charts or star plots, are used to display multivariate data in a two-dimensional chart.
  *  Each variable is represented by an axis radiating from a common center point, and the values of the variables are plotted as data points along the corresponding axis.
@@ -64,21 +118,16 @@ export const SpiderChart = ({
   tooltipContent,
   customTooltip,
 }: SpiderChartProps) => {
-  const tooltipValue = useRef<string | null>(null);
   const theme = useTheme();
 
   const domain = calculateDomain(data);
-
-  const handleClick = () => {
-    if (tooltipValue.current !== null && onTooltipClick)
-      onTooltipClick(tooltipValue.current);
-  };
 
   const sortData = (a: ExtendedDataPoint, b: ExtendedDataPoint) => {
     return a.subject.localeCompare(b.subject);
   };
 
-  const dataPadded = [...data].sort(sortData).map((dp) => {
+  const sortedData = [...data].sort(sortData);
+  const dataPadded = sortedData.map((dp) => {
     return Object.fromEntries(
       Object.entries(dp).map(([key, value]) => {
         if (key.length === 1) return [key, Number(value)];
@@ -87,52 +136,32 @@ export const SpiderChart = ({
     );
   });
 
-  const angleStep = 360 / data.length;
-  const computedAngleOffset = 90 % angleStep;
-
   return (
-    <StyledRadarChart onClick={handleClick}>
+    <StyledRadarChart>
       <ResponsiveContainer width="100%" height="100%">
-        <RadarChart outerRadius={outerRadius} data={dataPadded}>
-          <Customized
-            component={CustomLabels}
-            cx={"1"}
-            cy={"1"}
-            width={1}
-            height={1}
-            band={tickBand}
-            outerRadius={1}
-            labelOffsets={labelOffsets || []}
-            tooltipTicks={[{ value: "1", coordinate: 1 }]}
-            data={[{ subject: "1" }]}
-            polarAngles={Array(data.length)
-              .fill(0)
-              .map((_, i) => i * angleStep + tickBand)}
+        <RadarChart
+          outerRadius={outerRadius}
+          data={dataPadded}
+          onClick={({ activeTooltipIndex }) => {
+            const point =
+              activeTooltipIndex == null
+                ? undefined
+                : sortedData[Number(activeTooltipIndex)];
+            if (showTooltip && point) onTooltipClick?.(point.subject);
+          }}
+        >
+          <PolarAngleAxis
+            dataKey="subject"
+            tick={false}
+            axisLine={false}
+            tickLine={false}
           />
-          <Customized
-            component={CustomPolarGrid}
-            cx={"1"}
-            cy={"1"}
-            width={1}
-            height={1}
-            polarRadius={[22.5, 45, 67.5, 90]}
+          <RadarLayers
+            data={sortedData}
+            outerRadius={outerRadius}
+            tickBand={tickBand}
             scale={scale}
-            polarAngles={Array(data.length)
-              .fill(0)
-              .map((_, i) => i * angleStep + computedAngleOffset)}
-          />
-          <Customized
-            component={CustomLines}
-            scale={1}
-            cx={"1"}
-            cy={"1"}
-            width={1}
-            height={1}
-            innerRadius={1}
-            outerRadius={1}
-            polarAngles={Array(data.length)
-              .fill(0)
-              .map((_, i) => i * angleStep + computedAngleOffset)}
+            labelOffsets={labelOffsets}
           />
 
           {radars.map((radar, index) => {
@@ -184,7 +213,7 @@ export const SpiderChart = ({
             <Tooltip
               wrapperStyle={{ outline: "none", zIndex: 1 }}
               content={
-                customTooltip ?? (
+                chartTooltipContent(customTooltip) ?? (
                   <CustomTooltip tooltipContent={tooltipContent} />
                 )
               }
@@ -195,11 +224,7 @@ export const SpiderChart = ({
           <PolarRadiusAxis
             tickCount={TICK_COUNT}
             tick={<CustomRadarTick />}
-            ticks={[0, Math.round(domain[1] / 2), domain[1]].map((v, i) => ({
-              value: v,
-              coordinate: v,
-              index: i,
-            }))}
+            ticks={[0, Math.round(domain[1] / 2), domain[1]]}
             angle={90}
             orientation="right"
             domain={domain}

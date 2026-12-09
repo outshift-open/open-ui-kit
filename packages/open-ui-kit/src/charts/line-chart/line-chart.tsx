@@ -4,23 +4,31 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { chartTooltipContent } from "../common/tooltip-content";
 import {
   Line,
   XAxis,
   YAxis,
   Tooltip,
   CartesianGrid,
-  CartesianGridProps,
   ResponsiveContainer,
   LineChart as RechartLineChart,
-  XAxisProps,
-  YAxisProps,
-  LineProps,
+  type XAxisProps as AxisX,
+  type YAxisProps as AxisY,
+  type LineProps as LineSeriesProps,
+  type CartesianGridProps as GridProps,
 } from "recharts";
 import { ChartProps } from "../common/types";
 import { LineChartTooltip, LineChartTooltipProps } from "./line-chart-tooltip";
 import { formatISODate, formatNumber } from "./utils";
 import { useTheme } from "@mui/material/styles";
+
+import type {
+  XAxisProps,
+  YAxisProps,
+  LineProps,
+  CartesianGridProps,
+} from "recharts-v2-types";
 
 type SafeLineProps = Omit<LineProps, "ref">;
 
@@ -56,7 +64,7 @@ export const LineChart = ({
 
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <RechartLineChart
+      <RechartLineChart<ChartProps["data"][number]>
         data={data}
         margin={{ top: 13, right: 5, bottom: 0, left: 0 }}
         {...{ overflow: "visible" }}
@@ -84,7 +92,7 @@ export const LineChart = ({
           tickMargin={8}
           minTickGap={16}
           tickFormatter={(date) => formatISODate(date, "d")}
-          {...xAxisProps}
+          {...(xAxisProps as AxisX)}
         />
         <YAxis
           width={40}
@@ -102,13 +110,13 @@ export const LineChart = ({
           tickMargin={10}
           minTickGap={14}
           tickFormatter={valueFormatter || formatNumber}
-          {...yAxisProps}
+          {...(yAxisProps as AxisY)}
         />
         <CartesianGrid
           vertical={false}
           strokeWidth={1}
           stroke={gridColor}
-          {...gridProps}
+          {...(gridProps as GridProps)}
         />
         {categories?.map((category) => (
           <Line
@@ -121,13 +129,13 @@ export const LineChart = ({
             strokeWidth={3}
             stroke={category.color}
             name={category.name}
-            {...lineProps}
+            {...(lineProps as Partial<LineSeriesProps>)}
           />
         ))}
         {showTooltip && (
           <Tooltip
             content={
-              customTooltip ?? (
+              chartTooltipContent(customTooltip) ?? (
                 <LineChartTooltip
                   subject={subject}
                   valueFormatter={valueFormatter}

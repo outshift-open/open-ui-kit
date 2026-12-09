@@ -5,7 +5,7 @@
  */
 
 import type { ReactElement, ReactNode } from "react";
-import type { ContentType } from "recharts/types/component/Tooltip";
+import type { ContentType } from "recharts-v2-types/types/component/Tooltip";
 
 export type DataPoint = {
   /** Label rendered around the radar axis and in the default tooltip. */

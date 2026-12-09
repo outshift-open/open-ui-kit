@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { chartTooltipContent } from "../common/tooltip-content";
 import {
   BarChart,
   Bar,
@@ -12,8 +13,9 @@ import {
   CartesianGrid,
   ResponsiveContainer,
   Tooltip,
+  usePlotArea,
 } from "recharts";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, type MouseEvent } from "react";
 import {
   getBarGraphGridColor,
   getBarGraphLegendStyles,
@@ -22,7 +24,7 @@ import {
 import { BarGraphTooltip } from "./bar-graph-tooltip";
 import { YAxisTick } from "./y-axis-tick";
 import { BarGraphItem, ChartProps } from "../common/types";
-import type { CategoricalChartFunc } from "recharts/types/chart/generateCategoricalChart";
+import type { CategoricalChartFunc } from "recharts-v2-types/types/chart/generateCategoricalChart";
 import { CustomBar } from "./custom-bar";
 import { Stack, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
@@ -52,6 +54,63 @@ export interface BarGraphProps extends ChartProps {
   handleClick?: CategoricalChartFunc;
 }
 
+type PlotArea = ReturnType<typeof usePlotArea>;
+
+// The public click callback describes the row under the pointer even when
+// tooltips are disabled or the user clicks before a hover has been processed.
+function TrackPlotArea({ plotRef }: { plotRef: { current: PlotArea } }) {
+  const area = usePlotArea();
+  useEffect(() => {
+    plotRef.current = area;
+  }, [area, plotRef]);
+  return null;
+}
+
+const categoryName = (row: BarGraphItem) =>
+  "name" in row && typeof row.name === "string" ? row.name : "";
+
+function clickState(
+  event: MouseEvent<Element>,
+  area: PlotArea,
+  rows: BarGraphItem[],
+  bars: BarProps[],
+): Parameters<CategoricalChartFunc>[0] {
+  if (!area || !rows.length || !area.height) return {};
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const chartX = Math.round(event.clientX - bounds.left);
+  const chartY = Math.round(event.clientY - bounds.top);
+  const scale = bounds.width / event.currentTarget.clientWidth || 1;
+  const x = chartX / scale;
+  const y = chartY / scale;
+  if (
+    x < area.x ||
+    x > area.x + area.width ||
+    y < area.y ||
+    y > area.y + area.height
+  )
+    return {};
+  const rowHeight = area.height / rows.length;
+  const index = Math.min(rows.length - 1, Math.floor((y - area.y) / rowHeight));
+  const row = rows[index];
+  return {
+    chartX,
+    chartY,
+    activeTooltipIndex: index,
+    activeLabel: categoryName(row),
+    activeCoordinate: { x, y: area.y + (index + 0.5) * rowHeight },
+    activePayload: bars.map(({ key, color }) => ({
+      fill: color,
+      radius: 2,
+      dataKey: `barData.${key}`,
+      name: `barData.${key}`,
+      color,
+      value: row.barData[key],
+      payload: row,
+      hide: false,
+    })),
+  };
+}
+
 export const BarGraph = ({
   data,
   showLegend = true,
@@ -61,6 +120,7 @@ export const BarGraph = ({
   customTooltip,
   handleClick,
 }: BarGraphProps) => {
+  const plotRef = useRef<PlotArea>(undefined);
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const [yAxisWidth, setYAxisWidth] = useState(0);
 
@@ -129,8 +189,16 @@ export const BarGraph = ({
               right: 8,
               left: yAxisWidth - 52,
             }}
-            onClick={handleClick}
+            onClick={
+              handleClick &&
+              ((_state, event) =>
+                handleClick(
+                  clickState(event, plotRef.current, barGraphItems, bars),
+                  event,
+                ))
+            }
           >
+            {handleClick && <TrackPlotArea plotRef={plotRef} />}
             <CartesianGrid
               strokeDasharray="5"
               horizontal={false}
@@ -144,18 +212,18 @@ export const BarGraph = ({
               height={showLegend ? 30 : 16}
             />
             <YAxis
-              dataKey={(data) => data.name}
+              dataKey={categoryName}
               type="category"
               stroke={getBarGraphGridColor(theme)}
               tickLine={false}
               tick={(props) => {
                 const tickData = barGraphItems[props.payload.index];
-                const element = tickData.value;
+                const element = tickData?.value;
                 return (
                   <YAxisTick
                     yAxisWidth={yAxisWidth}
-                    x={props.x}
-                    y={props.y}
+                    x={Number(props.x)}
+                    y={Number(props.y)}
                     value={element}
                   />
                 );
@@ -163,11 +231,11 @@ export const BarGraph = ({
             />
             {showTooltip && (
               <Tooltip
-                content={customTooltip ?? <BarGraphTooltip />}
+                content={
+                  chartTooltipContent(customTooltip) ?? <BarGraphTooltip />
+                }
                 wrapperStyle={{ zIndex: 1 }}
-                cursor={{
-                  fill: theme.palette.vars.controlBackgroundMedium,
-                }}
+                cursor={{ fill: theme.palette.vars.controlBackgroundMedium }}
               />
             )}
             {bars.map((bar) => (
@@ -177,8 +245,13 @@ export const BarGraph = ({
                 stackId="main"
                 fill={bar.color}
                 radius={2}
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                shape={(props: any) => <CustomBar {...props} />}
+                shape={(props) => (
+                  <CustomBar
+                    {...props}
+                    barKey={bar.key}
+                    barData={barGraphItems[props.index].barData}
+                  />
+                )}
               />
             ))}
           </BarChart>

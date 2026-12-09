@@ -62,7 +62,7 @@ jest.mock("recharts", () => ({
     </svg>
   ),
   Pie: ({
-    activeShape,
+    shape,
     children,
     data,
     dataKey,
@@ -72,7 +72,7 @@ jest.mock("recharts", () => ({
     startAngle,
     strokeWidth,
   }: {
-    activeShape?: (props: Record<string, unknown>) => ReactNode;
+    shape?: (props: Record<string, unknown>) => ReactNode;
     children?: ReactNode;
     data: Array<{ fill: string; value: number }>;
     dataKey: string;
@@ -96,9 +96,9 @@ jest.mock("recharts", () => ({
       data-testid="pie"
     >
       {/* Recharts resolves the sector's geometry against the chart box before
-          handing it to `activeShape`; the mock stands in for that, centring
+          handing it to `shape`; the mock stands in for that, centring
           the 132px gauge the way `cx`/`cy` of `50%` would. */}
-      {activeShape?.({
+      {shape?.({
         cx: 66,
         cy: 66,
         endAngle,

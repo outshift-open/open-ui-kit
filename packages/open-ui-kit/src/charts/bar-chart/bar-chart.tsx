@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { chartTooltipContent } from "../common/tooltip-content";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bar,
@@ -15,12 +16,9 @@ import {
   ResponsiveContainer,
   BarChart as RechartsBarChart,
   Tooltip,
-  TooltipProps,
+  type TooltipContentProps,
+  type CartesianGridProps,
 } from "recharts";
-import type {
-  HorizontalCoordinatesGenerator,
-  VerticalCoordinatesGenerator,
-} from "recharts/types/cartesian/CartesianGrid";
 import { ChartDataItem, ChartProps } from "../common/types";
 import { Box, Stack, Typography, useTheme } from "@mui/material";
 import {
@@ -110,13 +108,17 @@ export const getBarChartLayout = (
   };
 };
 
-const quarterRows: HorizontalCoordinatesGenerator = ({ offset }) =>
+const quarterRows: NonNullable<
+  CartesianGridProps["horizontalCoordinatesGenerator"]
+> = ({ offset }) =>
   GRID_FRACTIONS.map((f) => (offset.top ?? 0) + (offset.height ?? 0) * f);
 
-const quarterColumns: VerticalCoordinatesGenerator = ({ offset }) =>
+const quarterColumns: NonNullable<
+  CartesianGridProps["verticalCoordinatesGenerator"]
+> = ({ offset }) =>
   GRID_FRACTIONS.map((f) => (offset.left ?? 0) + (offset.width ?? 0) * f);
 
-const DefaultTooltip = ({ active, payload }: TooltipProps<number, string>) => {
+const DefaultTooltip = ({ active, payload }: TooltipContentProps) => {
   const theme = useTheme();
 
   if (!active || !payload?.length) {
@@ -269,7 +271,7 @@ export const BarChart = ({
                     position="top"
                     offset={VALUE_LABEL_OFFSET_PX}
                     dominantBaseline="central"
-                    formatter={valueFormatter}
+                    formatter={(value) => valueFormatter(Number(value))}
                     {...getBarChartValueLabelStyles(theme)}
                   />
                 )}
@@ -278,7 +280,7 @@ export const BarChart = ({
                 <Tooltip
                   cursor={false}
                   allowEscapeViewBox={{ x: true, y: true }}
-                  content={customTooltip ?? DefaultTooltip}
+                  content={chartTooltipContent(customTooltip) ?? DefaultTooltip}
                 />
               )}
             </RechartsBarChart>

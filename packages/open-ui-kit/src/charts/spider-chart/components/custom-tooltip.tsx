@@ -21,7 +21,7 @@ const CustomTooltip = ({
   payload,
   tooltipContent,
 }: CustomTooltipProps) => {
-  if (!active || !payload || !payload[0].payload.subject) {
+  if (!active || !payload?.[0]?.payload.subject) {
     return null;
   }
   const data = payload[0].payload;
