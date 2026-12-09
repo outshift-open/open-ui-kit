@@ -51,6 +51,8 @@ process.env.DEPLOY_ENV = DEPLOY_ENV;
  */
 function withDocsInfra(nextConfig) {
   return {
+    // The repository maintains its agent instructions at the workspace root.
+    agentRules: false,
     trailingSlash: true,
     reactStrictMode: true,
     productionBrowserSourceMaps: true,
@@ -75,6 +77,7 @@ function withDocsInfra(nextConfig) {
       TEMPLATE_IMAGE_URL: "",
     },
     experimental: {
+      agentUpgrade: false,
       scrollRestoration: true,
       workerThreads: false,
       ...(process.env.CI
@@ -85,10 +88,6 @@ function withDocsInfra(nextConfig) {
           }
         : {}),
       ...nextConfig.experimental,
-    },
-    eslint: {
-      ignoreDuringBuilds: true,
-      ...nextConfig.eslint,
     },
     typescript: {
       // Motivated by https://github.com/vercel/next.js/issues/7687
