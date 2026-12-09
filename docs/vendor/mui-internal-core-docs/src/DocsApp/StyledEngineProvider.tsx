@@ -1,7 +1,7 @@
 import * as React from "react";
 import { StyleSheetManager } from "styled-components";
 import { CacheProvider } from "@emotion/react";
-import { createEmotionCache as createCache } from "@mui/material-nextjs/v15-pagesRouter";
+import { createEmotionCache as createCache } from "@mui/material-nextjs/v16-pagesRouter";
 import { prefixer } from "stylis";
 import rtlPlugin from "@mui/stylis-plugin-rtl";
 import GlobalStyles from "@mui/material/GlobalStyles";

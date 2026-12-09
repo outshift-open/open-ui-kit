@@ -1,4 +1,4 @@
-import { createEmotionCache as createCache } from "@mui/material-nextjs/v15-pagesRouter";
+import { createEmotionCache as createCache } from "@mui/material-nextjs/v16-pagesRouter";
 import { prefixer } from "stylis";
 import globalSelector from "../globalSelector";
 
