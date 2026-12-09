@@ -14,7 +14,6 @@ import commonjs from "@rollup/plugin-commonjs";
 import svgr from "@svgr/rollup";
 import image from "@rollup/plugin-image";
 import peerDepsExternal from "rollup-plugin-peer-deps-external";
-import clear from "rollup-plugin-clear";
 import { nodeResolve } from "@rollup/plugin-node-resolve";
 import alias from "@rollup/plugin-alias";
 import path from "path";
@@ -44,9 +43,9 @@ const externalLibs = makeExternalPredicate();
 const input = "src/index.ts";
 
 const commonPlugins = [
-  clear({
+  del({
     targets: ["dist"],
-    watch: false,
+    runOnce: true,
   }),
   peerDepsExternal(),
   alias({

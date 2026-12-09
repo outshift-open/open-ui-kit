@@ -1,0 +1,149 @@
+diff --git a/lib/tarball.js b/lib/tarball.js
+index e2738b58f11bc495175bd6e8782a125b33a1ca2b..02283db61f8335b759927f62d63865901fbe9efa 100644
+--- a/lib/tarball.js
++++ b/lib/tarball.js
+@@ -6,6 +6,7 @@ const pkgContents = require('@npmcli/installed-package-contents')
+ const pacote = require('pacote')
+ const { tarCreateOptions } = pacote.DirFetcher
+ const tar = require('tar')
++const { buffer } = require('node:stream/consumers')
+ 
+ // returns a simplified tarball when reading files from node_modules folder,
+ // thus avoiding running the prepare scripts and the extra logic from packlist
+@@ -15,7 +16,7 @@ const nodeModulesTarball = (manifest) =>
+       files.map(file => relative(manifest._resolved, file))
+     )
+     .then(files =>
+-      tar.c(tarCreateOptions(manifest), files).concat()
++      buffer(tar.create(tarCreateOptions(manifest), files))
+     )
+ 
+ const tarball = (manifest, opts) => {
+diff --git a/lib/untar.js b/lib/untar.js
+index 6bbecd8a59ce07fe5dc1d293757c3fbddf315e18..0b7abb17d68dceab61a88ddfdf066315bfa18f90 100644
+--- a/lib/untar.js
++++ b/lib/untar.js
+@@ -7,57 +7,51 @@ const normalizeMatch = str => str
+ 
+ // files and refs are mutating params
+ // filterFiles, item, prefix and opts are read-only options
+-const untar = ({ files, refs }, { filterFiles, item, prefix }) => {
+-  tar.list({
+-    filter: (path, entry) => {
+-      const fileMatch = () =>
+-        (!filterFiles.length ||
+-          filterFiles.some(f => {
+-            const pattern = normalizeMatch(f)
+-            return minimatch(
+-              normalizeMatch(path),
+-              `{package/,}${pattern}`,
+-              { matchBase: pattern.startsWith('*') }
+-            )
+-          }))
+-
+-      // expands usage of simple path filters, e.g: lib or src/
+-      const folderMatch = () =>
+-        filterFiles.some(f =>
+-          normalizeMatch(path).startsWith(normalizeMatch(f)) ||
+-          normalizeMatch(path).startsWith(`package/${normalizeMatch(f)}`))
++const untar = async ({ files, refs }, { filterFiles, item, prefix }) => {
++  for await (const entry of tar.entries(item)) {
++    const path = entry.path
++    const fileMatch = () =>
++      (!filterFiles.length ||
++        filterFiles.some(f => {
++          const pattern = normalizeMatch(f)
++          return minimatch(
++            normalizeMatch(path),
++            `{package/,}${pattern}`,
++            { matchBase: pattern.startsWith('*') }
++          )
++        }))
+ 
+-      if (
+-        entry.type === 'File' &&
+-        (fileMatch() || folderMatch())
+-      ) {
+-        const key = path.replace(/^[^/]+\/?/, '')
+-        files.add(key)
++    // expands usage of simple path filters, e.g: lib or src/
++    const folderMatch = () =>
++      filterFiles.some(f =>
++        normalizeMatch(path).startsWith(normalizeMatch(f)) ||
++        normalizeMatch(path).startsWith(`package/${normalizeMatch(f)}`))
+ 
+-        // should skip reading file when using --name-only option
+-        let content
+-        try {
+-          content = entry.concat()
+-        } catch (e) {
+-          /* istanbul ignore next */
+-          throw Object.assign(
+-            new Error('failed to read files'),
+-            { code: 'EDIFFUNTAR' }
+-          )
+-        }
++    if (
++      entry.type === 'File' &&
++      (fileMatch() || folderMatch())
++    ) {
++      const key = path.replace(/^[^/]+\/?/, '')
++      files.add(key)
+ 
+-        refs.set(`${prefix}${key}`, {
+-          content,
+-          mode: `100${entry.mode.toString(8)}`,
+-        })
+-        return true
++      // should skip reading file when using --name-only option
++      let content
++      try {
++        content = Buffer.from(await entry.bytes()).toString('utf8')
++      } catch (e) {
++        /* istanbul ignore next */
++        throw Object.assign(
++          new Error('failed to read files'),
++          { code: 'EDIFFUNTAR' }
++        )
+       }
+-    },
+-  })
+-    .on('error', /* istanbul ignore next */ e => {
+-      throw e
+-    })
+-    .end(item)
++
++      refs.set(`${prefix}${key}`, {
++        content,
++        mode: `100${entry.mode.toString(8)}`,
++      })
++    }
++  }
+ }
+ 
+ const readTarballs = async (tarballs, opts = {}) => {
+@@ -68,7 +62,7 @@ const readTarballs = async (tarballs, opts = {}) => {
+   const filterFiles = opts.diffFiles || []
+ 
+   for (const i of arr) {
+-    untar({
++    await untar({
+       files,
+       refs,
+     }, {
+@@ -78,15 +72,6 @@ const readTarballs = async (tarballs, opts = {}) => {
+     })
+   }
+ 
+-  // await to read all content from included files
+-  // TODO this feels like it could be one in one pass instead of three (values, map, forEach)
+-  const allRefs = [...refs.values()]
+-  const contents = await Promise.all(allRefs.map(async ref => ref.content))
+-
+-  contents.forEach((content, index) => {
+-    allRefs[index].content = content.toString('utf8')
+-  })
+-
+   return {
+     files,
+     refs,

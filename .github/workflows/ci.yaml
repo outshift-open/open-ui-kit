@@ -20,12 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
 
   eslint:
@@ -34,12 +29,7 @@ jobs:
     needs: install
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
       - run: yarn lint
 
@@ -49,12 +39,7 @@ jobs:
     needs: install
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
       - run: yarn typecheck
 
@@ -65,14 +50,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
       - run: yarn core:test
+      - run: yarn workspace @open-ui-kit/scripts test
 
   prettier:
     name: Prettier
@@ -80,12 +61,7 @@ jobs:
     needs: install
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
       - run: yarn prettier
 
@@ -95,12 +71,7 @@ jobs:
     needs: install
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
       - run: yarn lib:build
 
@@ -110,12 +81,7 @@ jobs:
     needs: install
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
       - run: yarn docs:build
 
@@ -125,12 +91,7 @@ jobs:
     needs: install
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
       - run: yarn storybook:build
 
@@ -140,12 +101,7 @@ jobs:
     needs: install
     steps:
       - uses: actions/checkout@v7
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
       - run: yarn install --immutable
       - name: Audit dependencies for high severity vulnerabilities
         run: yarn npm audit --severity high

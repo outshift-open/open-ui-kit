@@ -37,17 +37,17 @@ export enum TagBackgroundColorVariants {
 }
 
 export enum TagStatus {
-  "Excellent" = "Excellent",
-  "Positive" = "Positive",
-  "Warning" = "Warning",
-  "SevereWarning" = "Severe warning",
-  "Negative" = "Negative",
-  "Inactive" = "Inactive",
-  "Disabled" = "Disabled",
-  "InProgress" = "In progress",
-  "Info" = "Info",
-  "Allow" = "Allow",
-  "Deny" = "Deny",
+  Excellent = "Excellent",
+  Positive = "Positive",
+  Warning = "Warning",
+  SevereWarning = "Severe warning",
+  Negative = "Negative",
+  Inactive = "Inactive",
+  Disabled = "Disabled",
+  InProgress = "In progress",
+  Info = "Info",
+  Allow = "Allow",
+  Deny = "Deny",
 }
 
 export interface TagProps extends Omit<

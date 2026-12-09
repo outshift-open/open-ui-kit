@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - ".github/workflows/docs-pages.yml"
+      - ".github/actions/setup-node-yarn/**"
+      - ".nvmrc"
       - "docs/**"
       - "packages/open-ui-kit/**"
       - "package.json"
@@ -37,14 +39,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: yarn
+      - uses: ./.github/actions/setup-node-yarn
 
       - name: Install dependencies
         run: yarn install --immutable

@@ -1,0 +1,15 @@
+name: Set up Node.js and Yarn
+description: Install the project Node.js version and cache the checked-in Yarn CLI's dependencies
+runs:
+  using: composite
+  steps:
+    - name: Expose the project Yarn CLI
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/open-ui-kit-bin"
+        ln -sf "$GITHUB_WORKSPACE"/.yarn/releases/yarn-*.cjs "$RUNNER_TEMP/open-ui-kit-bin/yarn"
+        echo "$RUNNER_TEMP/open-ui-kit-bin" >> "$GITHUB_PATH"
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: yarn
