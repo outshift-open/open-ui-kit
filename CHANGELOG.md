@@ -1,3 +1,10 @@
+## [3.2.4](https://github.com/outshift-open/open-ui-kit/compare/v3.2.3...v3.2.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* support React 19 while preserving React 18 compatibility ([95ebf8c](https://github.com/outshift-open/open-ui-kit/commit/95ebf8cd0267b71eabc8f297ee80c1ff2e4c28ba))
+
 ## [3.2.3](https://github.com/outshift-open/open-ui-kit/compare/v3.2.2...v3.2.3) (2026-12-09)
 
 
