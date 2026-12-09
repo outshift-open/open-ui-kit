@@ -4,24 +4,35 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-const { pathsToModuleNameMapper } = require("ts-jest");
-const { compilerOptions } = require("./tsconfig.json");
-
 module.exports = {
   rootDir: __dirname,
   testEnvironment: "jsdom",
+  setupFiles: ["<rootDir>/test-utils/setup.js"],
   moduleNameMapper: {
-    ...pathsToModuleNameMapper(compilerOptions.paths || {}, {
-      prefix: "<rootDir>/",
-    }),
+    "^@/(.*)$": "<rootDir>/src/$1",
+    "^storybook/(.*)$": "<rootDir>/.storybook/$1",
     "^react-syntax-highlighter$":
       "<rootDir>/test-utils/react-syntax-highlighter.js",
     "\\.(css|less|scss|sass)$": "identity-obj-proxy", // Map CSS imports to a mock
   },
   transform: {
     "^.+\\.(ts|tsx|js|jsx)$": [
-      "ts-jest",
-      { tsconfig: "tsconfig.json", diagnostics: false },
+      // Resolve from this workspace so the transformer uses our Babel 8 presets
+      // with their matching core, including when Jest has its own Babel 7 copy.
+      require.resolve("babel-jest"),
+      {
+        babelrc: false,
+        configFile: false,
+        sourceType: "unambiguous",
+        presets: [
+          [
+            "@babel/preset-env",
+            { targets: { node: "current" }, modules: "commonjs" },
+          ],
+          ["@babel/preset-react", { runtime: "automatic" }],
+          ["@babel/preset-typescript", { onlyRemoveTypeImports: false }],
+        ],
+      },
     ],
   },
   // CodeBlock patches the refractor grammar (see components/code-block/

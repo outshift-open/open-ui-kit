@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { TextDecoder, TextEncoder } from "util";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { GeneralSize, IconPosition } from "@/common";
@@ -20,8 +19,6 @@ import {
   linkStackStyle,
 } from "../styles";
 import { LinkColorEnum, LinkType } from "../types";
-
-Object.assign(global, { TextDecoder, TextEncoder });
 
 const { BrowserRouter } =
   jest.requireActual<typeof import("react-router-dom")>("react-router-dom");

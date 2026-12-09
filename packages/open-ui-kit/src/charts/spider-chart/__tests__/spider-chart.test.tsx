@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { cloneElement, isValidElement, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { darkTheme } from "@/theme/dark/dark-theme";
@@ -33,120 +33,124 @@ import type {
   SpiderChartGradient,
 } from "../types/spider-chart.types";
 
-jest.mock("recharts", () => ({
-  ResponsiveContainer: ({
-    children,
-    height,
-    width,
-  }: {
-    children: ReactNode;
-    height: string;
-    width: string;
-  }) => (
-    <div
-      data-height={height}
-      data-testid="responsive-container"
-      data-width={width}
-    >
-      {children}
-    </div>
-  ),
-  RadarChart: ({
-    children,
-    data,
-    outerRadius,
-  }: {
-    children: ReactNode;
-    data: ExtendedDataPoint[];
-    outerRadius: number;
-  }) => (
-    <div
-      data-outer-radius={outerRadius}
-      data-subjects={data.map((item) => item.subject).join(",")}
-      data-testid="radar-chart"
-    >
-      {children}
-    </div>
-  ),
-  useChartWidth: () => 300,
-  useChartHeight: () => 300,
-  PolarAngleAxis: () => null,
-  Radar: ({
-    color,
-    dataKey,
-    fill,
-    name,
-    shape,
-    stroke,
-    strokeWidth,
-  }: {
-    color: string;
-    dataKey: string;
-    fill: string;
-    name: string;
-    shape: unknown;
-    stroke?: string;
-    strokeWidth: number;
-  }) => (
-    <div
-      data-color={color}
-      data-data-key={dataKey}
-      data-fill={fill}
-      data-name={name}
-      // Recharts clones the shape element with the Radar props, so the dot
-      // geometry is asserted where it is authored: on the element.
-      data-dot-radius={
-        isValidElement(shape)
-          ? String((shape.props as { dotRadius?: number }).dotRadius ?? "")
-          : ""
-      }
-      data-dot-fill={
-        isValidElement(shape)
-          ? ((shape.props as { dotFill?: string }).dotFill ?? "")
-          : ""
-      }
-      data-stroke={stroke ?? ""}
-      data-stroke-width={strokeWidth}
-      data-testid="radar-series"
-    />
-  ),
-  Tooltip: ({
-    content,
-    cursor,
-  }: {
-    content: ReactNode;
-    cursor: { fill: string; stroke: string };
-  }) => (
-    <div
-      data-cursor-fill={cursor.fill}
-      data-cursor-stroke={cursor.stroke}
-      data-testid="tooltip"
-    >
-      {isValidElement<CustomTooltipProps>(content)
-        ? cloneElement(content, {
-            active: true,
-            payload: [{ payload: { subject: "Identity", variableA: 150 } }],
-          })
-        : content}
-    </div>
-  ),
-  PolarRadiusAxis: ({
-    axisLine,
-    domain,
-    tickCount,
-  }: {
-    axisLine: boolean;
-    domain: [number, number];
-    tickCount: number;
-  }) => (
-    <div
-      data-axis-line={String(axisLine)}
-      data-domain={JSON.stringify(domain)}
-      data-testid="polar-radius-axis"
-      data-tick-count={tickCount}
-    />
-  ),
-}));
+jest.mock("recharts", () => {
+  const { cloneElement, isValidElement } =
+    jest.requireActual<typeof import("react")>("react");
+  return {
+    ResponsiveContainer: ({
+      children,
+      height,
+      width,
+    }: {
+      children: ReactNode;
+      height: string;
+      width: string;
+    }) => (
+      <div
+        data-height={height}
+        data-testid="responsive-container"
+        data-width={width}
+      >
+        {children}
+      </div>
+    ),
+    RadarChart: ({
+      children,
+      data,
+      outerRadius,
+    }: {
+      children: ReactNode;
+      data: ExtendedDataPoint[];
+      outerRadius: number;
+    }) => (
+      <div
+        data-outer-radius={outerRadius}
+        data-subjects={data.map((item) => item.subject).join(",")}
+        data-testid="radar-chart"
+      >
+        {children}
+      </div>
+    ),
+    useChartWidth: () => 300,
+    useChartHeight: () => 300,
+    PolarAngleAxis: () => null,
+    Radar: ({
+      color,
+      dataKey,
+      fill,
+      name,
+      shape,
+      stroke,
+      strokeWidth,
+    }: {
+      color: string;
+      dataKey: string;
+      fill: string;
+      name: string;
+      shape: unknown;
+      stroke?: string;
+      strokeWidth: number;
+    }) => (
+      <div
+        data-color={color}
+        data-data-key={dataKey}
+        data-fill={fill}
+        data-name={name}
+        // Recharts clones the shape element with the Radar props, so the dot
+        // geometry is asserted where it is authored: on the element.
+        data-dot-radius={
+          isValidElement(shape)
+            ? String((shape.props as { dotRadius?: number }).dotRadius ?? "")
+            : ""
+        }
+        data-dot-fill={
+          isValidElement(shape)
+            ? ((shape.props as { dotFill?: string }).dotFill ?? "")
+            : ""
+        }
+        data-stroke={stroke ?? ""}
+        data-stroke-width={strokeWidth}
+        data-testid="radar-series"
+      />
+    ),
+    Tooltip: ({
+      content,
+      cursor,
+    }: {
+      content: ReactNode;
+      cursor: { fill: string; stroke: string };
+    }) => (
+      <div
+        data-cursor-fill={cursor.fill}
+        data-cursor-stroke={cursor.stroke}
+        data-testid="tooltip"
+      >
+        {isValidElement<CustomTooltipProps>(content)
+          ? cloneElement(content, {
+              active: true,
+              payload: [{ payload: { subject: "Identity", variableA: 150 } }],
+            })
+          : content}
+      </div>
+    ),
+    PolarRadiusAxis: ({
+      axisLine,
+      domain,
+      tickCount,
+    }: {
+      axisLine: boolean;
+      domain: [number, number];
+      tickCount: number;
+    }) => (
+      <div
+        data-axis-line={String(axisLine)}
+        data-domain={JSON.stringify(domain)}
+        data-testid="polar-radius-axis"
+        data-tick-count={tickCount}
+      />
+    ),
+  };
+});
 
 const data: ExtendedDataPoint[] = [
   { subject: "Runtime", variableA: 80, variableB: 120 },

@@ -4,9 +4,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { TextEncoder, TextDecoder } from "util";
-Object.assign(global, { TextEncoder, TextDecoder });
-
 global.ResizeObserver = class ResizeObserver {
   observe = jest.fn();
   unobserve = jest.fn();
