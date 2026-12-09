@@ -1,6 +1,6 @@
+const { fixupPluginRules } = require("@eslint/compat");
 const js = require("@eslint/js");
 const globals = require("globals");
-const importPlugin = require("eslint-plugin-import");
 const prettier = require("eslint-config-prettier");
 const react = require("eslint-plugin-react");
 const reactHooks = require("eslint-plugin-react-hooks");
@@ -23,7 +23,6 @@ module.exports = [
   {
     ignores: [
       "tsup.config.ts",
-      ".eslintrc.cjs",
       "eslint.config.cjs",
       "jest.config.js",
       "scripts/**",
@@ -54,12 +53,11 @@ module.exports = [
     },
     plugins: {
       "@typescript-eslint": typescriptEslint,
-      import: importPlugin,
-      react,
+      // eslint-plugin-react 7 still uses RuleContext methods removed in ESLint 10.
+      react: fixupPluginRules(react),
       "react-hooks": reactHooks,
     },
     settings: {
-      ...importPlugin.configs.typescript.settings,
       react: {
         version: "detect",
       },
@@ -67,7 +65,6 @@ module.exports = [
     rules: {
       ...react.configs.flat.recommended.rules,
       ...react.configs.flat["jsx-runtime"].rules,
-      ...importPlugin.configs.typescript.rules,
       ...prettier.rules,
       "@typescript-eslint/no-duplicate-enum-values": "off",
       "@typescript-eslint/no-empty-object-type": "off",
