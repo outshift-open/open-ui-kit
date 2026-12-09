@@ -20,7 +20,7 @@ export interface SelectNodeProps {
   isSelected?: boolean;
   nestLevel?: number;
   nodeIcon?: React.ElementType<SvgIconProps> | null;
-  nodeLabel: JSX.Element;
+  nodeLabel: React.JSX.Element;
   onCheckboxClick: (isSelected: boolean) => void;
   onExpand?: () => void;
   parentSelectOnly?: boolean;

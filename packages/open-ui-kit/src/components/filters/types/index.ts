@@ -61,10 +61,10 @@ export interface FiltersBarActionsProps {
   /** Extra props/adornments forwarded to the search field input. */
   inputProps?: {
     props: SearchInputProps["inputProps"];
-    extendEndAdornment?: JSX.Element;
+    extendEndAdornment?: React.JSX.Element;
   };
   /** Optional action area rendered at the far right of the filter bar. */
-  rightSideComponent?: JSX.Element;
+  rightSideComponent?: React.JSX.Element;
   /** Hides the Filters button, chips, and drawer when false. */
   isFiltersButtonVisible?: boolean;
 }
@@ -95,7 +95,7 @@ export interface FiltersBarProps
   /** Controlled value for the favorite toggle. */
   favoriteValue?: boolean;
   /** Optional action area rendered at the far right of the filter bar. */
-  rightSideComponent?: JSX.Element;
+  rightSideComponent?: React.JSX.Element;
 }
 
 export interface FiltersDrawerProps {

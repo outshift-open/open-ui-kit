@@ -11,7 +11,7 @@ import { StyledButton } from "./elements";
 const getSingleElementChild = (children: ButtonProps["children"]) => {
   try {
     const child = Children.only(children);
-    return isValidElement(child) ? child : null;
+    return isValidElement<{ children?: unknown }>(child) ? child : null;
   } catch {
     return null;
   }

@@ -13,7 +13,7 @@ import { styles } from "../styles/styles";
 
 export interface IWidgetBodyProps {
   isLoading?: boolean;
-  bodyElement: JSX.Element;
+  bodyElement: React.JSX.Element;
   isHorizontal?: boolean;
   isEmpty: boolean;
   legendCustomComponent?: React.ReactNode;

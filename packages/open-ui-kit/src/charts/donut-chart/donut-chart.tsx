@@ -58,7 +58,7 @@ export const DonutChart = ({
   showTooltip = true,
   customTooltip,
   handleClick,
-}: DonutProps): JSX.Element => {
+}: DonutProps): React.JSX.Element => {
   const theme = useTheme();
   return (
     <ResponsiveContainer width="100%" height="100%">

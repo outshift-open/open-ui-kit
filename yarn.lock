@@ -5484,6 +5484,7 @@ __metadata:
     "@types/babel__core": "npm:^7"
     "@types/identity-obj-proxy": "npm:^3"
     "@types/jest": "npm:^30.0.0"
+    "@types/lodash": "npm:^4"
     "@types/react": "npm:^18.3.32"
     "@types/react-syntax-highlighter": "npm:^15"
     "@typescript-eslint/eslint-plugin": "npm:^8.75.0"
@@ -8222,6 +8223,13 @@ __metadata:
   version: 0.2.2
   resolution: "@types/json2mq@npm:0.2.2"
   checksum: 10/c4f75d98de9da337cb3aa18a298e8477a4535af621b70222ac89b49dbc335dc4e9b9d124dc05b5854b56f6d5cab6699ea4f1070e4d843895601fe6a47e29a835
+  languageName: node
+  linkType: hard
+
+"@types/lodash@npm:^4":
+  version: 4.17.28
+  resolution: "@types/lodash@npm:4.17.28"
+  checksum: 10/8164e097e5439a891ce126de06aa917c40f7758902394d780ea9fac66c5d383dda70e79182cf682d0842dc6cc5f22aee3539fe813df2a368d25cc2944038c90d
   languageName: node
   linkType: hard
 

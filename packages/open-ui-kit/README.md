@@ -38,6 +38,8 @@ Required runtime peers:
 - `@emotion/react >=11`
 - `@emotion/styled >=11`
 
+React 18 and React 19 are both supported. Use the same major version for React and React DOM. In TypeScript projects, match `@types/react` and `@types/react-dom` to that major as well.
+
 Some components need additional peers, such as icons, date pickers, routing, motion, toast, or virtualization packages. Install those only when your app uses the related components.
 
 ## Basic usage

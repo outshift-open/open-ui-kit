@@ -4,12 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  cloneElement,
-  isValidElement,
-  type ReactElement,
-  type ReactNode,
-} from "react";
+import { cloneElement, isValidElement, type ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { darkTheme } from "@/theme/dark/dark-theme";
@@ -24,6 +19,7 @@ import {
   purpleAlpha40,
 } from "@/theme/style/color-palette";
 import { ThemeMode, ThemeProvider } from "@/theme-provider/theme-provider";
+import type { CustomTooltipProps } from "../components/custom-tooltip";
 import CustomGradientRadar from "../components/custom-gradient-radar";
 import { SpiderChart } from "../components/spider-chart";
 import {
@@ -133,8 +129,8 @@ jest.mock("recharts", () => ({
       data-cursor-stroke={cursor.stroke}
       data-testid="tooltip"
     >
-      {isValidElement(content)
-        ? cloneElement(content as ReactElement, {
+      {isValidElement<CustomTooltipProps>(content)
+        ? cloneElement(content, {
             active: true,
             payload: [{ payload: { subject: "Identity", variableA: 150 } }],
           })

@@ -9,7 +9,7 @@ import { Stack, Typography } from "@mui/material";
 import { styles } from "../styles/styles";
 
 export interface IGeneralWidgetBodyStatefulProps {
-  bodyElement: JSX.Element;
+  bodyElement: React.JSX.Element;
   isHorizontal?: boolean;
   isEmpty: boolean;
   legendCustomComponent?: React.ReactNode;

@@ -20,7 +20,7 @@ import {
 
 jest.mock("@/components/widget", () => ({
   Widget: jest.fn(
-    ({ bodyElement }: { bodyElement: ReactElement }): JSX.Element => (
+    ({ bodyElement }: { bodyElement: ReactElement }): React.JSX.Element => (
       <section data-testid="widget">{bodyElement}</section>
     ),
   ),
