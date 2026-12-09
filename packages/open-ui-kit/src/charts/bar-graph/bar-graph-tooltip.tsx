@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { TooltipProps } from "recharts";
+import type { TooltipProps } from "recharts-v2-types";
 import { Box, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { tooltipStyles } from "./styles";

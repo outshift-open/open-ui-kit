@@ -64,7 +64,7 @@ jest.mock("recharts", () => ({
     endAngle: number;
     innerRadius: number;
     minAngle: number;
-    onClick?: (item: ChartDataItem) => void;
+    onClick?: (item: ChartDataItem, index: number) => void;
     outerRadius: number;
     paddingAngle: number;
     startAngle: number;
@@ -80,7 +80,7 @@ jest.mock("recharts", () => ({
       data-start-angle={startAngle}
       data-stroke-width={strokeWidth}
       data-testid="pie"
-      onClick={() => onClick?.(data[0])}
+      onClick={() => onClick?.(data[0], 0)}
     >
       {children}
     </g>

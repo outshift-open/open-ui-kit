@@ -5,11 +5,11 @@
  */
 
 import type { ElementType, ReactNode } from "react";
-import type { ContentType } from "recharts/types/component/Tooltip";
+import type { ContentType } from "recharts-v2-types/types/component/Tooltip";
 import type { DonutProps } from "../donut-chart/donut-chart";
 import type { GaugeChartProps } from "../gauge-chart/gauge-chart";
 import type { BarGraphProps } from "../bar-graph/bar-graph";
-import type { CategoricalChartFunc } from "recharts/types/chart/generateCategoricalChart";
+import type { CategoricalChartFunc } from "recharts-v2-types/types/chart/generateCategoricalChart";
 
 export interface ChartDataItem {
   name: string;

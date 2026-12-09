@@ -8,5 +8,5 @@
     "strict": true,
     "noEmit": true
   },
-  "files": ["consumer.tsx"]
+  "files": ["consumer.tsx", "charts.tsx"]
 }

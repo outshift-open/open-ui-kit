@@ -68,16 +68,9 @@ jest.mock("recharts", () => ({
       {children}
     </div>
   ),
-  Customized: ({
-    component: Component,
-    ...props
-  }: {
-    component: React.ElementType;
-  }) => (
-    <svg data-testid="customized-layer">
-      <Component {...props} />
-    </svg>
-  ),
+  useChartWidth: () => 300,
+  useChartHeight: () => 300,
+  PolarAngleAxis: () => null,
   Radar: ({
     color,
     dataKey,

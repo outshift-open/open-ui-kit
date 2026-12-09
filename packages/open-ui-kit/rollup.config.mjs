@@ -223,7 +223,17 @@ export default [
           },
         ],
       }),
-      dtsPlugin.default(),
+      // Inline the historical chart prop types. Consumers only install Recharts 3.
+      dtsPlugin.default({
+        includeExternal: [
+          "recharts",
+          "victory-vendor",
+          "@types/d3-scale",
+          "@types/d3-shape",
+          "@types/d3-path",
+          "@types/d3-time",
+        ],
+      }),
       del({
         hook: "buildEnd",
         targets: ["dist/types"],

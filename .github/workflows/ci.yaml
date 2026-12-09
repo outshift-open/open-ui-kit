@@ -74,6 +74,10 @@ jobs:
           node scripts/react-compat/smoke.cjs "$REACT_MAJOR"
           yarn workspace @open-ui-kit/core exec tsc -p ../../scripts/react-compat
       - run: yarn workspace @open-ui-kit/core typecheck:src
+      - name: Exercise chart interactions in Chromium
+        run: |
+          yarn workspace @open-ui-kit/core exec playwright install --with-deps chromium
+          node scripts/react-compat/chart-browser.mjs
       - run: yarn core:test
       - if: matrix.react == 18
         run: yarn workspace @open-ui-kit/scripts test

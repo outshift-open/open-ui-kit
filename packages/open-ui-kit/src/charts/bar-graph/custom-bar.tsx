@@ -10,14 +10,13 @@ const MIN_WIDTH_BAR_GRAPH = 4;
 const BAR_GRAPH_GAP = 1;
 
 interface CustomBarProps {
-  fill: string;
+  fill?: string | undefined;
   x: number;
   y: number;
   height: number;
   width: number;
-  background: { width: number };
-  tooltipPayload: Array<{ value: number; dataKey: string }>;
-  barData: Record<string, number>;
+  barKey: string;
+  barData: Record<string, number | string>;
 }
 
 export const CustomBar = ({
@@ -26,19 +25,16 @@ export const CustomBar = ({
   y,
   width,
   height,
-  background,
-  tooltipPayload,
+  barKey,
   barData,
 }: CustomBarProps): React.JSX.Element => {
-  const barValue = tooltipPayload[0].value;
+  const barValue = Number(barData[barKey]);
 
   const extraGap = useMemo((): number => {
     if (!barValue || !width) {
       return 0;
     }
 
-    const lastAxisPoint = (background.width * barValue) / width;
-    const currentBarName = tooltipPayload[0].dataKey.split(".")[1];
     let extraGap = 0;
     let index = 0;
 
@@ -46,10 +42,10 @@ export const CustomBar = ({
       if (index > 0 && !!barData[barItem]) {
         extraGap += BAR_GRAPH_GAP;
       }
-      if (barItem === currentBarName) {
+      if (barItem === barKey) {
         break;
       }
-      const barWidth = (background.width * barData[barItem]) / lastAxisPoint;
+      const barWidth = (width * Number(barData[barItem])) / barValue;
 
       if (barWidth < MIN_WIDTH_BAR_GRAPH && !!barData[barItem]) {
         extraGap += MIN_WIDTH_BAR_GRAPH;
@@ -60,7 +56,7 @@ export const CustomBar = ({
     }
 
     return extraGap;
-  }, [width, barValue, barData, background, tooltipPayload]);
+  }, [width, barValue, barData, barKey]);
 
   if (!barValue || !width) {
     return <></>;

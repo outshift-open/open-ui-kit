@@ -266,8 +266,7 @@ export const GaugeChart = ({
               innerRadius={arcRadius - strokeThickness / 2}
               outerRadius={arcRadius + strokeThickness / 2}
               isAnimationActive={false}
-              activeIndex={0}
-              activeShape={renderGaugeArc}
+              shape={renderGaugeArc}
               dataKey="value"
               strokeWidth={0}
             />
@@ -281,8 +280,7 @@ export const GaugeChart = ({
                 innerRadius={arcRadius - strokeThickness / 2}
                 outerRadius={arcRadius + strokeThickness / 2}
                 isAnimationActive={false}
-                activeIndex={0}
-                activeShape={renderGaugeArc}
+                shape={renderGaugeArc}
                 dataKey="value"
                 strokeWidth={0}
               />
