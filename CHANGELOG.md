@@ -1,3 +1,10 @@
+## [3.2.3](https://github.com/outshift-open/open-ui-kit/compare/v3.2.2...v3.2.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* resolve GitHub Code Quality findings ([92bb23e](https://github.com/outshift-open/open-ui-kit/commit/92bb23e14f7036c9b78b9d5318ec9556c7b465d4))
+
 ## [3.2.2](https://github.com/outshift-open/open-ui-kit/compare/v3.2.1...v3.2.2) (2026-12-09)
 
 
