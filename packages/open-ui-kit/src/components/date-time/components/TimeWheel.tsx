@@ -244,7 +244,9 @@ const WheelColumn = ({
   const theme = useTheme();
   const columnRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
-  const settleTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const settleTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const paintedRef = useRef(new Set<number>());
   const mountedRef = useRef(false);
   const count = options.length;

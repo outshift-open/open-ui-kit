@@ -13,8 +13,8 @@ import { Button } from "@/components/button";
 import { Spinner } from "@/components/spinner";
 
 interface FooterElementProps {
-  dismissRef: RefObject<HTMLInputElement>;
-  commentRef: RefObject<HTMLInputElement>;
+  dismissRef: RefObject<HTMLInputElement | null>;
+  commentRef: RefObject<HTMLInputElement | null>;
   setError: React.Dispatch<React.SetStateAction<boolean>>;
   error: boolean;
 }

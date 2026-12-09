@@ -16,7 +16,7 @@ export const SeverityBadge = ({
   severity,
   scoreSystem,
   value,
-}: SeverityBadgeProps): JSX.Element => {
+}: SeverityBadgeProps): React.JSX.Element => {
   const theme = useTheme();
 
   const indicatorBadgeConfiguration = severity

@@ -10,7 +10,7 @@ import type { IndicatorBadgeValueProps } from "../types";
 export const IndicatorBadgeValue = ({
   color,
   isActive,
-}: IndicatorBadgeValueProps): JSX.Element => {
+}: IndicatorBadgeValueProps): React.JSX.Element => {
   return (
     <IndicatorBadgeValueBar
       badgeColor={color}

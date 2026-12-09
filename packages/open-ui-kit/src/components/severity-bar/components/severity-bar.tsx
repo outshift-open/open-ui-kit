@@ -13,7 +13,7 @@ import type { SeverityBarProps } from "../types";
 export const SeverityBar = ({
   severity,
   sx,
-}: SeverityBarProps): JSX.Element => {
+}: SeverityBarProps): React.JSX.Element => {
   const theme = useTheme();
 
   return (

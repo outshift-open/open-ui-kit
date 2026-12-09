@@ -29,7 +29,7 @@ export const CustomBar = ({
   background,
   tooltipPayload,
   barData,
-}: CustomBarProps): JSX.Element => {
+}: CustomBarProps): React.JSX.Element => {
   const barValue = tooltipPayload[0].value;
 
   const extraGap = useMemo((): number => {

@@ -16,7 +16,7 @@ import type { IndicatorBadgeProps } from "../types";
 export const IndicatorBadge = ({
   color,
   value,
-}: IndicatorBadgeProps): JSX.Element => {
+}: IndicatorBadgeProps): React.JSX.Element => {
   return (
     <IndicatorBadgeContainer
       aria-label={`Indicator badge value ${value} of ${INDICATOR_BADGE_VALUES_COUNT}`}

@@ -13,8 +13,8 @@ import type { ActionsDialogProps } from "../types";
 import { CommentSuggestions } from "./comment-suggestions";
 
 interface BodyElementProps {
-  dismissRef: RefObject<HTMLInputElement>;
-  commentRef: RefObject<HTMLInputElement>;
+  dismissRef: RefObject<HTMLInputElement | null>;
+  commentRef: RefObject<HTMLInputElement | null>;
   setError: React.Dispatch<React.SetStateAction<boolean>>;
   error: boolean;
   commentSuggestions?: string[];

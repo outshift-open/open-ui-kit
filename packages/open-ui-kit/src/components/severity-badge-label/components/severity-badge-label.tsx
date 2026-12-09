@@ -20,7 +20,7 @@ export const SeverityBadgeLabel = ({
   containerStackProps,
   labelTypographyProps,
   value,
-}: SeverityBadgeLabelProps): JSX.Element => {
+}: SeverityBadgeLabelProps): React.JSX.Element => {
   const theme = useTheme();
 
   const indicatorBadgeConfiguration = severity

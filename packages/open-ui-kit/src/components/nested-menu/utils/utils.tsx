@@ -15,10 +15,10 @@ export const buildNodeLabelElement = (
   selectNode: AugmentedSelectNodeType,
   searchText = "",
   theme: Theme,
-): JSX.Element => {
+): React.JSX.Element => {
   const nodeLabel = formatNodeValue(selectNode);
 
-  let nodeLabelElement: string | JSX.Element = nodeLabel;
+  let nodeLabelElement: string | React.JSX.Element = nodeLabel;
   const index = nodeLabel.toLowerCase().indexOf(searchText.toLowerCase());
   if (index !== -1 && searchText !== "") {
     const [before, match, after] = [

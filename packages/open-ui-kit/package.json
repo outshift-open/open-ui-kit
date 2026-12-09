@@ -169,6 +169,7 @@
     "@mui/material": "^7.3.11",
     "@mui/system": "^7.0.1",
     "@mui/x-date-pickers": "^7.26.0",
+    "@types/lodash": "^4",
     "copy-to-clipboard": "^4.0.2",
     "date-fns": "^4.4.0",
     "dayjs": "^1.11.23",

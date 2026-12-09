@@ -12,9 +12,9 @@ import { Tooltip, TooltipProps, TooltipSize } from "@/components/tooltip";
 import { styles } from "../styles/styles";
 
 export interface IWidgetHeadlineTitleProps {
-  label?: string | JSX.Element;
-  headerChildren?: JSX.Element;
-  headerLeftChildren?: JSX.Element;
+  label?: string | React.JSX.Element;
+  headerChildren?: React.JSX.Element;
+  headerLeftChildren?: React.JSX.Element;
   labelTooltip?: React.ReactNode;
   titleTooltip?: React.ReactNode;
   tooltipProps?: Partial<TooltipProps>;

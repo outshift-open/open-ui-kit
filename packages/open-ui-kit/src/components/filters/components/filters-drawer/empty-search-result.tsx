@@ -13,7 +13,7 @@ interface EmptySearchResultProps {
 
 export const EmptySearchResult = ({
   searchValue,
-}: EmptySearchResultProps): JSX.Element => {
+}: EmptySearchResultProps): React.JSX.Element => {
   const theme = useTheme();
   const styles = getStyles(theme);
   return (
