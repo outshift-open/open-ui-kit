@@ -1,3 +1,10 @@
+## [3.2.2](https://github.com/outshift-open/open-ui-kit/compare/v3.2.1...v3.2.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* resolve dependency security alerts and migrate release tooling to tar 8 ([0b19f6a](https://github.com/outshift-open/open-ui-kit/commit/0b19f6aedffee437693cb6d1892802e25a54d828))
+
 ## [3.2.1](https://github.com/outshift-open/open-ui-kit/compare/v3.2.0...v3.2.1) (2026-11-05)
 
 
