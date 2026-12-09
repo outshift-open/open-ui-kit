@@ -1,3 +1,10 @@
+## [3.2.5](https://github.com/outshift-open/open-ui-kit/compare/v3.2.4...v3.2.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* migrate charts to Recharts 3 with compatible public APIs ([0209b7c](https://github.com/outshift-open/open-ui-kit/commit/0209b7c7c64687772d14e8c857f32097b36f4f40))
+
 ## [3.2.4](https://github.com/outshift-open/open-ui-kit/compare/v3.2.3...v3.2.4) (2026-12-09)
 
 
