@@ -36,7 +36,7 @@
     "@react-spring/web": "^10.1.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/react-query": "^5.108.7",
-    "@tanstack/react-virtual": "^3.14.32",
+    "@tanstack/react-virtual": "^3.14.33",
     "autosuggest-highlight": "^3.3.4",
     "babel-plugin-optimize-clsx": "^2.6.2",
     "babel-plugin-react-remove-properties": "^0.3.1",

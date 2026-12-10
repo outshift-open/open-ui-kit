@@ -76,6 +76,8 @@
     "bn.js@npm:^4.1.0": "4.12.3",
     "bn.js@npm:^5.2.1": "5.2.3",
     "brace-expansion@npm:^1.1.7": "1.1.22",
+    "css-what@npm:^6.0.1": "8.1.0",
+    "css-what@npm:^6.1.0": "8.1.0",
     "esbuild": "0.25.12",
     "flatted": "3.4.2",
     "glob": "14.0.9",
