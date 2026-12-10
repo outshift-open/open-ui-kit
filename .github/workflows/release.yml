@@ -17,27 +17,36 @@ permissions:
   id-token: write
 
 concurrency:
-  group: release-${{ github.ref_name }}
+  group: release-${{ github.event.workflow_run.head_branch || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   release:
     name: Release
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta')) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
     env:
       HUSKY: 0
+      RELEASE_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+      RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
+          ref: refs/heads/${{ env.RELEASE_BRANCH }}
           token: ${{ secrets.SEMANTIC_RELEASE_TOKEN }}
 
       - name: Verify release branch context
-        if: github.event_name == 'workflow_run'
-        run: test "$(git rev-parse HEAD)" = "${{ github.event.workflow_run.head_sha }}"
+        run: |
+          test "$(git symbolic-ref --short HEAD)" = "$RELEASE_BRANCH"
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          if [ "$RELEASE_BRANCH" = beta ]; then
+            git branch --no-track --force main refs/remotes/origin/main
+          fi
 
       - uses: ./.github/actions/setup-node-yarn
 
@@ -57,4 +66,7 @@ jobs:
           GIT_AUTHOR_EMAIL: semantic-release-bot@users.noreply.github.com
           GIT_COMMITTER_NAME: semantic-release-bot
           GIT_COMMITTER_EMAIL: semantic-release-bot@users.noreply.github.com
-        run: yarn semantic-release
+        # workflow_run sets the runner's GitHub ref and SHA to the default branch.
+        run: |
+          GITHUB_REF="refs/heads/$RELEASE_BRANCH" GITHUB_REF_NAME="$RELEASE_BRANCH" \
+            GITHUB_SHA="$RELEASE_SHA" yarn semantic-release
