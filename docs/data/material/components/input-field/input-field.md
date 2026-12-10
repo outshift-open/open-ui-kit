@@ -99,5 +99,5 @@ Use the exported TypeScript props for implementation details and keep local over
 
 ## Resources
 
-- [Storybook](/storybook/?path=/docs/components-inputfield--docs)
+- [Storybook](/storybook/?path=/docs/components-input-field--docs)
 - [Source](https://github.com/outshift-open/open-ui-kit/tree/main/packages/open-ui-kit/src/components/input-field)

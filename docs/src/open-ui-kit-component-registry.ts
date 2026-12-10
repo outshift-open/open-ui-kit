@@ -129,7 +129,7 @@ export const openUIKitComponents: OpenUIKitComponentDoc[] = [
     importName: "InputField",
     packagePath: "input-field",
     routeSlug: "input-field",
-    storybookTitle: "Components/InputField",
+    storybookTitle: "Components/Input Field",
     title: "Input Field",
   },
   {
@@ -545,7 +545,7 @@ export const openUIKitComponents: OpenUIKitComponentDoc[] = [
     importName: "HorizontalBarChart",
     routeSlug: "horizontal-bar-chart",
     sourceUrl: `${packageSourceUrl}/charts/horizontal-bar-chart`,
-    storybookTitle: "Charts/Horizontal Bar Chart",
+    storybookTitle: "Charts/HorizontalBarChart",
     title: "Horizontal Bar Chart",
   },
   {
@@ -688,7 +688,7 @@ export const openUIKitComponents: OpenUIKitComponentDoc[] = [
     importName: "BasePage",
     routeSlug: "base-page",
     sourceUrl: `${packageSourceUrl}/templates/base-page`,
-    storybookTitle: "Templates/BasePage",
+    storybookTitle: "Templates/Base Page",
     title: "BasePage",
   },
   {
@@ -710,7 +710,7 @@ export const openUIKitComponents: OpenUIKitComponentDoc[] = [
     importName: "PageTitle",
     routeSlug: "page-title",
     sourceUrl: `${packageSourceUrl}/templates/page-title`,
-    storybookTitle: "Templates/PageTitle",
+    storybookTitle: "Templates/Page Title",
     title: "Page Title",
   },
   {

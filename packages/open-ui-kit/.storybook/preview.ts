@@ -227,7 +227,6 @@ export const globalTypes = {
   theme: {
     name: "Theme",
     description: "Global theme and canvas background",
-    defaultValue: "light",
     toolbar: {
       icon: "mirror",
       items: [
@@ -243,6 +242,7 @@ export const globalTypes = {
 };
 
 const preview: Preview = {
+  tags: ["autodocs"],
   parameters: {
     backgrounds: {
       disabled: true,
@@ -273,40 +273,10 @@ const preview: Preview = {
         excludeDecorators: true,
       },
     },
-    options: {
-      storySort: {
-        method: "alphabetical",
-        order: [
-          "Overview",
-          ["Introduction", "*", "Developer Only"],
-          "Foundations",
-          [
-            "Colors",
-            "Elevation",
-            "Gradients",
-            "Graphics",
-            ["Docs", "Sizes", "Graphics"],
-            "Iconography",
-            ["Docs", "Sizes", "Icons"],
-            "Iconography (Legacy)",
-            "Theme Gradients",
-            "Typography",
-            "*",
-          ],
-          "Templates",
-          "Components",
-          "Charts",
-          "DEV",
-          ["README", "*"],
-        ],
-      },
-    },
   },
   initialGlobals: {
     theme: "light",
   },
 };
-
-export const tags = ["autodocs"];
 
 export default preview;
