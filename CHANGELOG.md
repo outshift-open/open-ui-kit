@@ -1,3 +1,10 @@
+## [3.2.6](https://github.com/outshift-open/open-ui-kit/compare/v3.2.5...v3.2.6) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update css-what in SVG tooling ([e02dd34](https://github.com/outshift-open/open-ui-kit/commit/e02dd346cb4b70dac904c38d14218ac94969499a))
+
 ## [3.2.5](https://github.com/outshift-open/open-ui-kit/compare/v3.2.4...v3.2.5) (2026-12-09)
 
 
