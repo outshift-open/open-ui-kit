@@ -94,5 +94,5 @@ Use the exported TypeScript props for implementation details and keep local over
 
 ## Resources
 
-- [Storybook](/storybook/?path=/docs/charts-horizontal-bar-chart--docs)
+- [Storybook](/storybook/?path=/docs/charts-horizontalbarchart--docs)
 - [Source](https://github.com/outshift-open/open-ui-kit/blob/main/packages/open-ui-kit/src/components/index.ts)

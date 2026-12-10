@@ -2,7 +2,6 @@
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import type { StorybookConfig } from "@storybook/react-vite";
-import type { PropItem } from "react-docgen-typescript";
 import type { UserConfig } from "vite";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -11,15 +10,6 @@ import VitePluginImp from "vite-plugin-imp";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const require = createRequire(import.meta.url);
-
-/**
- * Storybook + Vite: `@/*` maps to `src/*` (tsconfig + alias). Local `.storybook` files use the
- * `storybook/components/*` alias below; other `storybook/...` imports (test, actions, theming)
- * resolve via the `storybook` npm package exports.
- */
-const storybookTsconfigPath = fileURLToPath(
-  new URL("../tsconfig.storybook.json", import.meta.url),
-);
 
 /**
  * Storybook addon paths must be the package root. Resolving `pkg/package.json` breaks when the
@@ -61,6 +51,35 @@ const config: StorybookConfig = {
     "./stories",
   ],
 
+  storySorts: [
+    {
+      method: "alphabetical",
+      order: [
+        "Overview",
+        ["Introduction", "*", "Developer Only"],
+        "Foundations",
+        [
+          "Colors",
+          "Elevation",
+          "Gradients",
+          "Graphics",
+          ["Docs", "Sizes", "Graphics"],
+          "Iconography",
+          ["Docs", "Sizes", "Icons"],
+          "Iconography (Legacy)",
+          "Theme Gradients",
+          "Typography",
+          "*",
+        ],
+        "Templates",
+        "Components",
+        "Charts",
+        "DEV",
+        ["README", "*"],
+      ],
+    },
+  ],
+
   addons: [
     getAbsolutePath("@storybook/addon-themes"),
     getAbsolutePath("@storybook/addon-docs"),
@@ -75,24 +94,7 @@ const config: StorybookConfig = {
   features: {
     sidebarOnboardingChecklist: false,
   },
-  typescript: {
-    check: true,
-    reactDocgen: "react-docgen-typescript",
-    reactDocgenTypescriptOptions: {
-      // Must include `.storybook` so react-docgen-typescript does not skip files there (tsconfigPath
-      // cannot be combined with inline compilerOptions — those live in tsconfig.storybook.json).
-      tsconfigPath: storybookTsconfigPath,
-      // Makes union prop types like variant and size appear as select controls
-      shouldExtractLiteralValuesFromEnum: true,
-      // Makes string and boolean types that can be undefined appear as inputs and switches
-      shouldRemoveUndefinedFromOptional: true,
-      // Filter out third-party props from node_modules except @mui packages
-      propFilter: (prop: PropItem) =>
-        prop.parent
-          ? !/node_modules\/(?!@mui)/.test(prop.parent.fileName)
-          : true,
-    },
-  },
+  typescript: { check: true },
 
   viteFinal: async (config: UserConfig) => {
     config.base = "./";
